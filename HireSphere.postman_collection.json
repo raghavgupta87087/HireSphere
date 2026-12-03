@@ -1,0 +1,151 @@
+{
+  "info": {
+    "name": "HireSphere ATS REST API",
+    "description": "Postman collection covering Authentication, Candidate Profiles, Companies, Jobs, Applications, Interviews, Evaluations, Analytics, and Admin Moderation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "jobId", "value": "" },
+    { "key": "applicationId", "value": "" },
+    { "key": "interviewId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alex Rivera\",\n  \"email\": \"alex@example.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"candidate\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"candidate@hiresphere.io\",\n  \"password\": \"Password123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Jobs & Discovery",
+      "item": [
+        {
+          "name": "Search & Filter Jobs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/jobs?q=Engineer&page=1&limit=10"
+          }
+        },
+        {
+          "name": "Create Job (Recruiter)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/jobs",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Full-Stack Developer\",\n  \"description\": \"Build MERN stack features\",\n  \"jobType\": \"full-time\",\n  \"location\": \"Remote\",\n  \"requiredSkills\": [\"React\", \"Node.js\", \"MongoDB\"],\n  \"deadline\": \"2027-01-30\",\n  \"vacancyCount\": 2\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Applications & Interviews",
+      "item": [
+        {
+          "name": "Apply to Job (Candidate)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/applications/job/{{jobId}}",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"coverLetter\": \"I am excited to apply for this position.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Schedule Interview (Recruiter)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/interviews",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"applicationId\": \"{{applicationId}}\",\n  \"roundTitle\": \"Technical Round 1\",\n  \"scheduledAt\": \"2026-12-15T14:00:00Z\",\n  \"interviewType\": \"video\",\n  \"meetingLinkOrLocation\": \"https://meet.jit.si/hiresphere-demo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Submit 100-pt Scorecard (Recruiter)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/interviews/{{interviewId}}/feedback",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scores\": {\n    \"technicalKnowledge\": 27,\n    \"problemSolving\": 22,\n    \"communication\": 18,\n    \"practicalSkills\": 13,\n    \"confidenceApproach\": 9\n  },\n  \"recommendation\": \"strong_hire\",\n  \"remarks\": \"Strong engineering depth.\",\n  \"isFinalDecision\": true,\n  \"finalStatus\": \"Selected\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics & Admin",
+      "item": [
+        {
+          "name": "Recruiter Analytics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/analytics/recruiter",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Admin Analytics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/analytics/admin",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    }
+  ]
+}
